@@ -30,7 +30,7 @@ export function ShowcaseCard({ project }: { project: ShowcaseProject }) {
             alt={`${project.projectName} cover`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
-            quality={90}
+            unoptimized
             className="object-cover object-top"
           />
         </div>
@@ -43,12 +43,6 @@ export function ShowcaseCard({ project }: { project: ShowcaseProject }) {
         <p className="mt-1 truncate text-[9px] font-orbitron uppercase tracking-[0.18em] text-white/70">
           {project.displayName || "NeonBlade UI community"}
         </p>
-
-        {project.description && (
-          <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-white/60">
-            {project.description}
-          </p>
-        )}
 
         {visibleComponents.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
