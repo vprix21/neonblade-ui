@@ -10,28 +10,29 @@ export function Hero() {
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden">
         <NeonCascade
-          color="#88ddff"
-          tipColor="#ffffff"
-          lineWidth={0.14}
-          span={32}
-          lineHeight={18}
-          sway={0.45}
-          lineCount={140}
-          swayFrequency={1}
-          swaySpeed={0.25}
-          curveHeight={0.62}
-          curveAmount={4}
-          flowLength={0.45}
-          flowDensity={1}
-          flowSpeed={0.1}
-          curvePower={0.8}
+          color="#00f3ff"
+          tipColor="#fb2bff"
+          bgColor="#050505"
+          lineWidth={0.2}
+          span={30}
+          lineHeight={20}
+          sway={0}
+          lineCount={64}
+          swayFrequency={0.6}
+          swaySpeed={0.35}
+          curveHeight={0.5}
+          curveAmount={5}
+          flowLength={0.35}
+          flowDensity={1.2}
+          flowSpeed={0.3}
+          curvePower={1}
           flow
-          glow={1.3}
-          opacity={20}
-          cameraDistance={15}
-          cameraFov={46}
+          glow={1.6}
+          opacity={17}
+          cameraDistance={16}
+          cameraFov={50}
           parallax
-          parallaxStrength={0.4}
+          parallaxStrength={1}
         />
       </div>
 
