@@ -13,6 +13,7 @@ import lightningButtonUsage from "./components/lightning-button/usage";
 import neonGlowCornerCutCardUsage from "./components/neon-glow-corner-cut-card/usage";
 import badgeUsage from "./components/badge/usage";
 import navbarUsage from "./components/navbar/usage";
+import pullNavUsage from "./components/pull-nav/usage";
 import footerUsage from "./components/footer/usage";
 import timelineUsage from "./components/timeline/usage";
 import neonGlowUsage from "./components/neon-glow/usage";
@@ -42,6 +43,7 @@ import gridFloorUsage from "./components/grid-floor/usage";
 import gridSceneUsage from "./components/grid-scene/usage";
 import voidVortexUsage from "./components/void-vortex/usage";
 import neonCascadeUsage from "./components/neon-cascade/usage";
+import galaxySwirlUsage from "./components/galaxy-swirl/usage";
 
 const usageMap: Record<string, string> = {
   "datalines-with-grid": datalinesUsage,
@@ -54,6 +56,7 @@ const usageMap: Record<string, string> = {
   "neon-glow-corner-cut-card": neonGlowCornerCutCardUsage,
   badge: badgeUsage,
   navbar: navbarUsage,
+  "pull-nav": pullNavUsage,
   footer: footerUsage,
   timeline: timelineUsage,
   "neon-glow": neonGlowUsage,
@@ -88,6 +91,7 @@ const usageMap: Record<string, string> = {
   "grid-scene": gridSceneUsage,
   "void-vortex": voidVortexUsage,
   "neon-cascade": neonCascadeUsage,
+  "galaxy-swirl": galaxySwirlUsage,
 };
 
 export default usageMap;

@@ -1,0 +1,10 @@
+{
+  "name": "galaxy-swirl",
+  "files": [
+    {
+      "path": "components/neonblade-ui/galaxy-swirl/index.tsx",
+      "url": "https://neonbladeui-registry.vercel.app/components/galaxy-swirl/index.tsx"
+    }
+  ],
+  "dependencies": ["three"]
+}

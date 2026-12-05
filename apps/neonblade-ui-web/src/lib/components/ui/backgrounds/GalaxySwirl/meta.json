@@ -1,0 +1,5 @@
+{
+  "name": "GalaxySwirl",
+  "category": "backgrounds",
+  "dependencies": ["react", "three"]
+}

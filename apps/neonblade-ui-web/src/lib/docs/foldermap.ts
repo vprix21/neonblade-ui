@@ -10,6 +10,7 @@ const folderMap: Record<string, string> = {
   "neon-glow-corner-cut-card": "NeonGlowCornerCutCard",
   badge: "Badge",
   navbar: "NavBar",
+  "pull-nav": "PullNav",
   footer: "Footer",
   timeline: "Timeline",
   "neon-glow": "NeonGlow",
@@ -44,5 +45,6 @@ const folderMap: Record<string, string> = {
   "grid-scene": "GridScene",
   "void-vortex": "VoidVortex",
   "neon-cascade": "NeonCascade",
+  "galaxy-swirl": "GalaxySwirl",
 };
 export default folderMap;

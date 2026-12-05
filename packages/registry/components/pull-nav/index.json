@@ -1,0 +1,14 @@
+{
+  "name": "pull-nav",
+  "files": [
+    {
+      "path": "components/neonblade-ui/pull-nav/index.tsx",
+      "url": "https://neonbladeui-registry.vercel.app/components/pull-nav/index.tsx"
+    },
+    {
+      "path": "components/neonblade-ui/pull-nav/pull-nav.css",
+      "url": "https://neonbladeui-registry.vercel.app/components/pull-nav/pull-nav.css"
+    }
+  ],
+  "dependencies": []
+}

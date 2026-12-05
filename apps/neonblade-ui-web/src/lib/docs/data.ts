@@ -80,8 +80,16 @@ export const categories: CategoryData[] = [
         slug: "neon-cascade",
         description:
           "Three.js field of vertical light lines that bend forward into the camera as they fall. Flowing or static, with a quarter-arc bend, tip colour, sway, glow, and pointer parallax.",
-        is_new: true,
+        is_new: false,
         demo: "/demo/neon-cascade",
+      },
+      {
+        name: "Galaxy Swirl",
+        slug: "galaxy-swirl",
+        description:
+          "Three.js particle galaxy with spiralling arms, a bright core bulge, differential rotation, twinkling stars, an optional background starfield, and a cinematic tilted camera orbit.",
+        is_new: true,
+        demo: "/demo/galaxy-swirl",
       },
       {
         name: "Void Vortex",
@@ -261,6 +269,14 @@ export const categories: CategoryData[] = [
         slug: "navbar",
         description:
           "All-in-one navbar: standard or dock variant, submenus, profile menu, transparent/glass/solid, fixed/floating/sticky positioning.",
+      },
+      {
+        name: "Pull Nav",
+        slug: "pull-nav",
+        description:
+          "A center-top tab that pulls down to reveal a stacked menu. Corner-cut puller with an optional centered brand (logo/site name) above a neon dash handle, divider-separated items, hover/click triggers, and configurable colors, shape and motion.",
+        is_new: true,
+        demo: "/demo/pull-nav",
       },
     ],
   },

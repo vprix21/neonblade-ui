@@ -14,6 +14,7 @@ import lightningButtonProps from "./components/lightning-button/props";
 import neonGlowProps from "./components/neon-glow-corner-cut-card/props";
 import badgeProps from "./components/badge/props";
 import navbarProps from "./components/navbar/props";
+import pullNavProps from "./components/pull-nav/props";
 import footerProps from "./components/footer/props";
 import timelineProps from "./components/timeline/props";
 import neonGlowTextProps from "./components/neon-glow/props";
@@ -43,6 +44,7 @@ import gridFloorProps from "./components/grid-floor/props";
 import gridSceneProps from "./components/grid-scene/props";
 import voidVortexProps from "./components/void-vortex/props";
 import neonCascadeProps from "./components/neon-cascade/props";
+import galaxySwirlProps from "./components/galaxy-swirl/props";
 
 const propsMap: Record<string, PropDefinition[]> = {
   "datalines-with-grid": datalinesProps,
@@ -55,6 +57,7 @@ const propsMap: Record<string, PropDefinition[]> = {
   "neon-glow-corner-cut-card": neonGlowProps,
   badge: badgeProps,
   navbar: navbarProps,
+  "pull-nav": pullNavProps,
   footer: footerProps,
   timeline: timelineProps,
   "neon-glow": neonGlowTextProps,
@@ -89,6 +92,7 @@ const propsMap: Record<string, PropDefinition[]> = {
   "grid-scene": gridSceneProps,
   "void-vortex": voidVortexProps,
   "neon-cascade": neonCascadeProps,
+  "galaxy-swirl": galaxySwirlProps,
 };
 
 export default propsMap;

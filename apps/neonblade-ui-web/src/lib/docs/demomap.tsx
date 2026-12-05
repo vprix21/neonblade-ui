@@ -13,6 +13,7 @@ import LightningButtonDemo from "./components/lightning-button/demo";
 import NeonGlowCornerCutCardDemo from "./components/neon-glow-corner-cut-card/demo";
 import BadgeDemo from "./components/badge/demo";
 import NavBarDemo from "./components/navbar/demo";
+import PullNavDemo from "./components/pull-nav/demo";
 import FooterDemo from "./components/footer/demo";
 import TimelineDemo from "./components/timeline/demo";
 import NeonGlowDemo from "./components/neon-glow/demo";
@@ -42,6 +43,7 @@ import GridFloorDemo from "./components/grid-floor/demo";
 import GridSceneDemo from "./components/grid-scene/demo";
 import VoidVortexDemo from "./components/void-vortex/demo";
 import NeonCascadeDemo from "./components/neon-cascade/demo";
+import GalaxySwirlDemo from "./components/galaxy-swirl/demo";
 
 const demoMap: Record<string, React.FC> = {
   "datalines-with-grid": DatalinesWithGridDemo,
@@ -54,6 +56,7 @@ const demoMap: Record<string, React.FC> = {
   "neon-glow-corner-cut-card": NeonGlowCornerCutCardDemo,
   badge: BadgeDemo,
   navbar: NavBarDemo,
+  "pull-nav": PullNavDemo,
   footer: FooterDemo,
   timeline: TimelineDemo,
   "neon-glow": NeonGlowDemo,
@@ -88,6 +91,7 @@ const demoMap: Record<string, React.FC> = {
   "grid-scene": GridSceneDemo,
   "void-vortex": VoidVortexDemo,
   "neon-cascade": NeonCascadeDemo,
+  "galaxy-swirl": GalaxySwirlDemo,
 };
 
 export default demoMap;

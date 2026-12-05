@@ -30,6 +30,12 @@
     },
 
     {
+      "name": "galaxy-swirl",
+      "category": "backgrounds",
+      "description": "Three.js particle galaxy with spiralling arms, a bright core bulge, differential rotation, twinkling stars, an optional background starfield, and a cinematic tilted camera orbit."
+    },
+
+    {
       "name": "void-vortex",
       "category": "backgrounds",
       "description": "Three.js accretion-disk particle vortex with Keplerian rotation, inward spiral, glowing singularity core, and a cursor-reactive gravity well."
@@ -99,6 +105,11 @@
       "name": "navbar",
       "category": "navbars",
       "description": "All-in-one navbar: standard or dock variant, submenus, profile menu, transparent/glass/solid backgrounds, fixed/floating/sticky positioning"
+    },
+    {
+      "name": "pull-nav",
+      "category": "navbars",
+      "description": "A center-top tab that pulls down to reveal a stacked menu with a corner-cut puller, neon dash handle, hover/click triggers and configurable motion"
     },
     {
       "name": "timeline",
@@ -222,7 +233,7 @@
     }
   ],
   "stats": {
-    "totalComponents": 43,
+    "totalComponents": 45,
     "totalTemplates": 2
   }
 }

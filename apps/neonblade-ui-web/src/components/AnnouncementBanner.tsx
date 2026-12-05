@@ -6,7 +6,12 @@ const ANNOUNCEMENTS = [
   {
     tag: "New",
     color: "#39ff14",
-    text: "New Component: Neon Cascade",
+    text: "New Component: Galaxy Swirl",
+  },
+  {
+    tag: "New",
+    color: "#39ff14",
+    text: "New Component: Pull Nav",
   },
 
   {
