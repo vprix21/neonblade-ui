@@ -148,6 +148,13 @@ const props: PropDefinition[] = [
     description: "Overall scene opacity (0–100).",
   },
   {
+    name: "glow",
+    type: "number",
+    default: "1.4",
+    description:
+      "Glow intensity for every particle — brightens their color and grows the soft halo sprite size so bright hues read as luminous instead of flat. 0 dims them to tight pinpricks; higher values bloom and wash out.",
+  },
+  {
     name: "className",
     type: "string",
     default: "undefined",

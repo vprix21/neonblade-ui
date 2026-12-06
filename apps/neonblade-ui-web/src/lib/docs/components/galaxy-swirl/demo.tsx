@@ -10,6 +10,7 @@ export default function GalaxySwirlDemo() {
         particleCount={5000}
         armCount={4}
         tilt={38}
+        glow={1.8}
       />
 
       {/* hero overlay */}

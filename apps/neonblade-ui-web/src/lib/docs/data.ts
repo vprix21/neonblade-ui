@@ -87,7 +87,7 @@ export const categories: CategoryData[] = [
         name: "Galaxy Swirl",
         slug: "galaxy-swirl",
         description:
-          "Three.js particle galaxy with spiralling arms, a bright core bulge, differential rotation, twinkling stars, an optional background starfield, and a cinematic tilted camera orbit.",
+          "Three.js particle galaxy with spiralling arms, a bright core bulge, differential rotation, twinkling stars, glow intensity control, an optional background starfield, and a cinematic tilted camera orbit.",
         is_new: true,
         demo: "/demo/galaxy-swirl",
       },

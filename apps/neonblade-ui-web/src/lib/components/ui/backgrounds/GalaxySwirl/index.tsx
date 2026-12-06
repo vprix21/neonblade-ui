@@ -52,6 +52,12 @@ export interface GalaxySwirlProps {
   parallaxStrength?: number;
   /** Overall opacity 0–100. */
   opacity?: number;
+  /**
+   * Glow intensity for every particle — brightens their color and grows the
+   * soft halo sprite size so bright hues read as luminous instead of flat.
+   * 0 dims them to tight pinpricks; higher values bloom and wash out.
+   */
+  glow?: number;
   className?: string;
 }
 
@@ -89,6 +95,7 @@ export function GalaxySwirl({
   parallax = true,
   parallaxStrength = 1,
   opacity = 100,
+  glow = 1.4,
   className,
 }: GalaxySwirlProps) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -112,6 +119,7 @@ export function GalaxySwirl({
     parallax,
     parallaxStrength,
     opacity,
+    glow,
   });
 
   useEffect(() => {
@@ -132,6 +140,7 @@ export function GalaxySwirl({
       parallax,
       parallaxStrength,
       opacity,
+      glow,
     };
   }, [
     coreColor,
@@ -150,6 +159,7 @@ export function GalaxySwirl({
     parallax,
     parallaxStrength,
     opacity,
+    glow,
   ]);
 
   // Normalised cursor position (-1…1); used only for camera parallax.
@@ -256,9 +266,10 @@ export function GalaxySwirl({
     geo.setAttribute("position", posAttr);
     geo.setAttribute("color", colAttr);
 
+    const BASE_STAR_SIZE = 0.15;
     const mat = new THREE.PointsMaterial({
       vertexColors: true,
-      size: 0.15,
+      size: BASE_STAR_SIZE,
       sizeAttenuation: true,
       map: starTex,
       transparent: true,
@@ -274,9 +285,10 @@ export function GalaxySwirl({
       "position",
       new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3),
     );
+    const BASE_CORE_SIZE = Math.max(1.5, R_CORE * 1.1);
     const coreMat = new THREE.PointsMaterial({
       color: new THREE.Color(liveRef.current.coreColor),
-      size: Math.max(1.5, R_CORE * 1.1),
+      size: BASE_CORE_SIZE,
       sizeAttenuation: true,
       map: starTex,
       transparent: true,
@@ -308,9 +320,10 @@ export function GalaxySwirl({
     const fieldGeo = new THREE.BufferGeometry();
     fieldGeo.setAttribute("position", new THREE.BufferAttribute(fieldPos, 3));
     fieldGeo.setAttribute("color", new THREE.BufferAttribute(fieldCol, 3));
+    const BASE_FIELD_SIZE = 0.1;
     const fieldMat = new THREE.PointsMaterial({
       vertexColors: true,
-      size: 0.1,
+      size: BASE_FIELD_SIZE,
       sizeAttenuation: true,
       map: starTex,
       transparent: true,
@@ -347,8 +360,15 @@ export function GalaxySwirl({
       mat.opacity = live.opacity / 100;
       coreMat.color.copy(workCore);
       coreMat.visible = live.showCore;
+      const glowAmt = Math.max(0, live.glow);
+      const glowBrightness = 0.3 + 0.7 * glowAmt;
+      mat.size = BASE_STAR_SIZE * (0.6 + 0.4 * glowAmt);
+      coreMat.size = BASE_CORE_SIZE * (0.7 + 0.3 * glowAmt);
+      fieldMat.size = BASE_FIELD_SIZE * (0.8 + 0.2 * glowAmt);
       coreMat.opacity =
-        (live.opacity / 100) * (0.7 + 0.3 * Math.sin(elapsed * 2.2));
+        (live.opacity / 100) *
+        (0.6 + 0.4 * glowAmt) *
+        (0.7 + 0.3 * Math.sin(elapsed * 2.2));
       fieldMat.opacity = (live.opacity / 100) * 0.6;
       fieldPoints.visible = fieldStars && NF > 0;
       fieldPoints.rotation.y += dt * 0.002 * live.rotationSpeed;
@@ -381,7 +401,10 @@ export function GalaxySwirl({
           ? 1 + 0.35 * Math.sin(elapsed * live.twinkleSpeed * 1.7 + phase[i])
           : 1;
         const radial = isCoreP[i] ? 1.4 : 1.1 - 0.6 * t;
-        const brightness = Math.max(0, radial * brightnessBase[i] * twinkleMul);
+        const brightness = Math.max(
+          0,
+          radial * brightnessBase[i] * twinkleMul * glowBrightness,
+        );
 
         colArr[i * 3] = cr * brightness;
         colArr[i * 3 + 1] = cg * brightness;

@@ -34,6 +34,7 @@ interface Controls {
   parallax: boolean;
   parallaxStrength: number;
   opacity: number;
+  glow: number;
 }
 
 /* ── presets ─────────────────────────────────────────────────────────────── */
@@ -64,6 +65,7 @@ const PRESETS: Controls[] = [
     parallax: true,
     parallaxStrength: 1,
     opacity: 100,
+    glow: 1.4,
   },
   {
     label: "MAGENTA NOVA",
@@ -91,6 +93,7 @@ const PRESETS: Controls[] = [
     parallax: true,
     parallaxStrength: 1.2,
     opacity: 100,
+    glow: 1.8,
   },
   {
     label: "TOXIC SPIRAL",
@@ -118,6 +121,7 @@ const PRESETS: Controls[] = [
     parallax: true,
     parallaxStrength: 1,
     opacity: 100,
+    glow: 1.6,
   },
   {
     label: "DEEP FIELD",
@@ -145,6 +149,7 @@ const PRESETS: Controls[] = [
     parallax: true,
     parallaxStrength: 1.6,
     opacity: 100,
+    glow: 1.2,
   },
   {
     label: "STILL CORE",
@@ -172,6 +177,7 @@ const PRESETS: Controls[] = [
     parallax: true,
     parallaxStrength: 1,
     opacity: 100,
+    glow: 2.2,
   },
 ];
 
@@ -319,6 +325,7 @@ export default function GalaxySwirlDemo() {
     parallax: ctrl.parallax,
     parallaxStrength: ctrl.parallaxStrength,
     opacity: ctrl.opacity,
+    glow: ctrl.glow,
   });
 
   return (
@@ -350,6 +357,7 @@ export default function GalaxySwirlDemo() {
           parallax={ctrl.parallax}
           parallaxStrength={ctrl.parallaxStrength}
           opacity={ctrl.opacity}
+          glow={ctrl.glow}
         />
 
         {/* back button */}
@@ -668,6 +676,16 @@ export default function GalaxySwirlDemo() {
               display={`${ctrl.opacity}%`}
               accentColor={accent}
               onChange={(v) => set("opacity", v)}
+            />
+            <SliderRow
+              label="Glow"
+              value={ctrl.glow}
+              min={0}
+              max={3}
+              step={0.1}
+              display={ctrl.glow.toFixed(1)}
+              accentColor={accent}
+              onChange={(v) => set("glow", v)}
             />
           </div>
         </div>

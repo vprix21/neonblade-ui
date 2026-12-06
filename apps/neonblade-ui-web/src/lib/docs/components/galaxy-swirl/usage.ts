@@ -10,6 +10,7 @@ export default function App() {
         particleCount={6000}
         armCount={4}
         tilt={35}
+        glow={1.4}
         autoRotate
       />
       {/* your content on top */}
