@@ -85,7 +85,7 @@ const props: PropDefinition[] = [
     type: "number",
     default: "1",
     description:
-      "Overall swirl speed multiplier. Inner particles orbit faster than outer ones (differential rotation).",
+      "Overall rotation speed. The whole galaxy spins as one rigid body, so the spiral arms keep their shape and never wind up over time.",
   },
   {
     name: "twinkle",

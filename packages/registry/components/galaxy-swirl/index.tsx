@@ -30,7 +30,10 @@ export interface GalaxySwirlProps {
   tilt?: number;
   /** Camera distance from the galaxy center in world units. */
   cameraDistance?: number;
-  /** Overall swirl speed multiplier (differential/Keplerian-style rotation). */
+  /**
+   * Overall rotation speed multiplier. The whole galaxy spins as one rigid
+   * body, so the spiral arms keep their shape and never wind up over time.
+   */
   rotationSpeed?: number;
   /** Twinkle individual stars' brightness over time. */
   twinkle?: boolean;
@@ -65,10 +68,10 @@ const MAX_PARTICLES = 12000;
 const MAX_FIELD_STARS = 3000;
 const CORE_FRACTION = 0.18;
 const ACCENT_PROBABILITY = 0.14;
-// Angular-speed curve: mild radius falloff so the disk swirls as one living
-// body instead of winding the spiral arms into mush within a few seconds.
-const ANG_K = 0.28;
-const ANG_FALLOFF = 0.3;
+// The whole disk spins as one rigid body (every particle shares the same
+// angular speed) so the spiral arms keep their shape indefinitely instead of
+// winding tighter over time, which a radius-dependent speed would cause.
+const RIGID_ANGULAR_SPEED = 0.14; // rad/s at rotationSpeed = 1 (~45s/revolution)
 
 export function GalaxySwirl({
   coreColor = "#fff3cf",
@@ -378,9 +381,7 @@ export function GalaxySwirl({
 
       for (let i = 0; i < N; i++) {
         const r = radii[i];
-        const floorR = Math.max(r, R_CORE * 0.6);
-        const omega = (live.rotationSpeed * ANG_K) / Math.pow(floorR, ANG_FALLOFF);
-        angles[i] += omega * dt;
+        angles[i] += live.rotationSpeed * RIGID_ANGULAR_SPEED * dt;
         const a = angles[i];
 
         const x = r * Math.cos(a);
