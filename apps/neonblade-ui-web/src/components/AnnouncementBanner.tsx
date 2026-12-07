@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 
 const ANNOUNCEMENTS = [
   {
-    tag: "New",
-    color: "#39ff14",
-    text: "New Component: Galaxy Swirl",
+    tag: "Updated",
+    color: "#ffff14",
+    text: "Updated Component: Galaxy Swirl",
   },
   {
     tag: "New",
