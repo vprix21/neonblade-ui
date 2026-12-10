@@ -1,0 +1,86 @@
+/* Demo layout only — the component CSS is fully scoped in component.css. */
+
+:root {
+  color-scheme: dark;
+  --page-bg: #050505;
+  --page-fg: #ededed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--page-bg);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.5rem;
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.section-label {
+  margin: 0 0 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: "Orbitron", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .demo-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .demo-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Demo-only label typography, mirroring the Tailwind classes the React demo
+   passes through `className`. */
+.af-demo .af-content {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Orbitron", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.af-demo--xs .af-content {
+  font-size: 0.75rem;
+}
+
+.af-demo--dim .af-content {
+  color: rgba(255, 255, 255, 0.6);
+}

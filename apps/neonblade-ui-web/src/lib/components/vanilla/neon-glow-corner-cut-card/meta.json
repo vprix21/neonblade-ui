@@ -1,0 +1,86 @@
+{
+  "name": "NeonGlowCornerCutCard",
+  "preview": { "height": 720 },
+  "attributes": [
+    {
+      "name": "data-size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "default": "\"md\"",
+      "description": "Controls inner card padding, icon box size, and font sizes."
+    },
+    {
+      "name": "data-corner",
+      "type": "\"bottom-right\" | \"bottom-left\" | \"top-right\" | \"top-left\" | \"all\"",
+      "default": "\"bottom-right\"",
+      "description": "Which corner or corners receive the diagonal cut."
+    },
+    {
+      "name": "data-hover",
+      "type": "\"gradient\" | \"solid\" | \"glow-only\" | \"pulse\" | \"trace\" | \"none\"",
+      "default": "\"gradient\"",
+      "description": "Hover glow style. The icon-box, icon-color, and title text-shadow transitions work with every preset."
+    },
+    {
+      "name": "data-glow",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "default": "\"medium\"",
+      "description": "Spread radius of the neon glow."
+    },
+    {
+      "name": "data-color-a",
+      "type": "\"cyan\" | \"pink\" | \"green\"",
+      "default": "\"cyan\"",
+      "description": "Preset for the accent and glow-start color. Use the --ngcc-color-a variable for arbitrary colors."
+    },
+    {
+      "name": "data-color-b",
+      "type": "\"cyan\" | \"pink\" | \"green\"",
+      "default": "\"pink\"",
+      "description": "Preset for the gradient-end color. Use the --ngcc-color-b variable for arbitrary colors."
+    }
+  ],
+  "cssVariables": [
+    {
+      "name": "--ngcc-color-a",
+      "type": "color",
+      "default": "#00f3ff",
+      "description": "Accent and glow-start color. Accepts any CSS color."
+    },
+    {
+      "name": "--ngcc-color-b",
+      "type": "color",
+      "default": "#ff00ff",
+      "description": "Gradient-end color. Accepts any CSS color."
+    },
+    {
+      "name": "--ngcc-corner-size",
+      "type": "length",
+      "default": "20px",
+      "description": "Depth of the diagonal corner cut."
+    },
+    {
+      "name": "--ngcc-glow-size",
+      "type": "length",
+      "default": "15px",
+      "description": "Glow spread radius used by box-shadow effects."
+    },
+    {
+      "name": "--ngcc-glow-blur",
+      "type": "length",
+      "default": "7px",
+      "description": "Backdrop blur radius for the glow layer."
+    },
+    {
+      "name": "--ngcc-bg",
+      "type": "color",
+      "default": "#0a0a0a",
+      "description": "Inner card background color."
+    },
+    {
+      "name": "--ngcc-font-heading",
+      "type": "font-family",
+      "default": "\"Orbitron\", \"Rajdhani\", sans-serif",
+      "description": "Heading font family."
+    }
+  ]
+}

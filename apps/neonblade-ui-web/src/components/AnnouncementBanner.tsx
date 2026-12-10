@@ -4,6 +4,11 @@ import { useState, useEffect } from "react";
 
 const ANNOUNCEMENTS = [
   {
+    tag: "New",
+    color: "#39ff14",
+    text: "Neonblade UI now also supports HTML / CSS components",
+  },
+  {
     tag: "Updated",
     color: "#ffff14",
     text: "Updated Component: Galaxy Swirl",

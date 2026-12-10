@@ -1,0 +1,458 @@
+/* ================================================================
+   CornerCutButton — standalone HTML/CSS version
+   ================================================================
+
+   Zero JavaScript required. Every Tailwind utility used by the React
+   component is translated to scoped `ccb-` CSS here.
+
+   PUBLIC API (all attributes go on the `.ccb` wrapper):
+
+     data-color="cyan | pink | green"             default: cyan
+     data-size="xs | sm | md | lg | xl"           default: md
+     data-variant="solid | outline | ghost"       default: solid
+     data-corner="bottom-right | bottom-left |
+                  top-right | top-left | all"     default: bottom-right
+     data-hover="glow | shift | shine | pulse |
+                 scan | flicker | default |
+                 none"                           default: glow
+     data-glow="low | medium | high"              default: medium
+     data-arrow                                   default: off (boolean)
+     data-hover-outlined                          default: off (boolean)
+
+   CSS custom properties (set inline for arbitrary values):
+
+     --ccb-color         accent color                default: #00f3ff
+     --ccb-hover-color   hover accent color          default: --ccb-color
+     --ccb-hover-bg      shift hover background      default: #ffffff
+     --ccb-corner-size   diagonal cut depth          default: 20px
+     --ccb-glow-size     glow blur / spread radius   default: 15px
+     --ccb-text-color    button label color          default: variant-dependent
+
+   Example — custom colors, larger cut, hover shift to outline:
+
+     <div class="ccb"
+          data-variant="solid"
+          data-hover="shift"
+          data-hover-outlined
+          style="--ccb-color:#ff6600; --ccb-hover-color:#ff00ff;
+                 --ccb-corner-size:28px">
+       ...
+     </div>
+   ================================================================ */
+
+.ccb,
+.ccb *,
+.ccb *::before,
+.ccb *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Wrapper ----------------------------------------------- */
+
+.ccb {
+  --ccb-color: #00f3ff;
+  --ccb-hover-color: var(--ccb-color);
+  --ccb-hover-bg: #ffffff;
+  --ccb-corner-size: 20px;
+  --ccb-glow-size: 15px;
+
+  /* Bottom-right cut is the component default. */
+  --ccb-clip: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--ccb-corner-size, 20px)),
+    calc(100% - var(--ccb-corner-size, 20px)) 100%,
+    0 100%
+  );
+
+  position: relative;
+  display: inline-flex;
+  padding: 1px;
+}
+
+/* ---- Color presets ----------------------------------------- */
+
+.ccb[data-color="cyan"] {
+  --ccb-color: #00f3ff;
+}
+.ccb[data-color="pink"] {
+  --ccb-color: #ff00ff;
+}
+.ccb[data-color="green"] {
+  --ccb-color: #39ff14;
+}
+
+/* ---- Glow intensity ---------------------------------------- */
+
+.ccb[data-glow="low"] {
+  --ccb-glow-size: 8px;
+}
+.ccb[data-glow="medium"] {
+  --ccb-glow-size: 15px;
+}
+.ccb[data-glow="high"] {
+  --ccb-glow-size: 28px;
+}
+
+/* ---- Corner cuts ------------------------------------------- */
+
+.ccb[data-corner="bottom-left"] {
+  --ccb-clip: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--ccb-corner-size, 20px) 100%,
+    0 calc(100% - var(--ccb-corner-size, 20px))
+  );
+}
+
+.ccb[data-corner="top-right"] {
+  --ccb-clip: polygon(
+    0 0,
+    calc(100% - var(--ccb-corner-size, 20px)) 0,
+    100% var(--ccb-corner-size, 20px),
+    100% 100%,
+    0 100%
+  );
+}
+
+.ccb[data-corner="top-left"] {
+  --ccb-clip: polygon(
+    var(--ccb-corner-size, 20px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--ccb-corner-size, 20px)
+  );
+}
+
+.ccb[data-corner="all"] {
+  --ccb-clip: polygon(
+    var(--ccb-corner-size, 20px) 0,
+    100% 0,
+    100% calc(100% - var(--ccb-corner-size, 20px)),
+    calc(100% - var(--ccb-corner-size, 20px)) 100%,
+    0 100%,
+    0 var(--ccb-corner-size, 20px)
+  );
+}
+
+.ccb-frame,
+.ccb-button {
+  clip-path: var(--ccb-clip);
+}
+
+/* ---- Border frame ------------------------------------------ */
+
+.ccb-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.08);
+  transition:
+    background 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ccb[data-variant="outline"] .ccb-frame {
+  background: var(--ccb-color);
+}
+
+/* ---- Button ------------------------------------------------ */
+
+.ccb-button {
+  position: relative;
+  flex: 1 1 0%;
+  overflow: hidden;
+  margin: 0;
+  border: 0;
+  padding: 1rem 2rem;
+  background: var(--ccb-color);
+  color: var(--ccb-text-color, #000000);
+  font-family: "Orbitron", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ccb[data-variant="outline"] .ccb-button {
+  background: #000000;
+  color: var(--ccb-text-color, var(--ccb-color));
+}
+
+.ccb[data-variant="ghost"] .ccb-button {
+  background: color-mix(in srgb, var(--ccb-color) 12%, #000);
+  color: var(--ccb-text-color, var(--ccb-color));
+}
+
+/* ---- Sizes ------------------------------------------------- */
+
+.ccb[data-size="xs"] .ccb-button {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.ccb[data-size="sm"] .ccb-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.ccb[data-size="md"] .ccb-button {
+  padding: 1rem 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.ccb[data-size="lg"] .ccb-button {
+  padding: 1.25rem 2.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.ccb[data-size="xl"] .ccb-button {
+  padding: 1.5rem 3rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+/* ---- Content & arrow --------------------------------------- */
+
+.ccb-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ccb-arrow {
+  display: none;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ccb[data-arrow] .ccb-arrow {
+  display: inline-block;
+}
+
+.ccb-button:hover .ccb-arrow {
+  transform: translateX(0.25rem);
+}
+
+/* ---- Hover: glow / default --------------------------------- */
+
+.ccb[data-hover="glow"]:hover {
+  filter: drop-shadow(0 0 var(--ccb-glow-size, 15px) var(--ccb-hover-color));
+}
+
+.ccb[data-hover="glow"] .ccb-button:hover,
+.ccb[data-hover="default"] .ccb-button:hover,
+.ccb:not([data-hover]) .ccb-button:hover {
+  box-shadow: inset 0 0 calc(var(--ccb-glow-size, 15px) * 0.6)
+    color-mix(in srgb, var(--ccb-hover-color) 25%, transparent);
+}
+
+.ccb:is([data-variant="solid"], :not([data-variant]))[data-hover="glow"]
+  .ccb-button:hover,
+.ccb:is([data-variant="solid"], :not([data-variant]))[data-hover="default"]
+  .ccb-button:hover,
+.ccb:is([data-variant="solid"], :not([data-variant])):not([data-hover])
+  .ccb-button:hover {
+  background-color: var(--ccb-hover-color);
+}
+
+.ccb[data-variant="outline"][data-hover="glow"] .ccb-button:hover,
+.ccb[data-variant="outline"][data-hover="default"] .ccb-button:hover,
+.ccb[data-variant="outline"]:not([data-hover]) .ccb-button:hover {
+  background-color: color-mix(in srgb, var(--ccb-hover-color) 15%, #000);
+}
+
+.ccb[data-variant="ghost"][data-hover="glow"] .ccb-button:hover,
+.ccb[data-variant="ghost"][data-hover="default"] .ccb-button:hover,
+.ccb[data-variant="ghost"]:not([data-hover]) .ccb-button:hover {
+  background-color: color-mix(in srgb, var(--ccb-hover-color) 22%, #000);
+}
+
+/* ---- Hover: shift ------------------------------------------ */
+
+.ccb:is([data-variant="solid"], :not([data-variant]))[data-hover="shift"]
+  .ccb-button:hover {
+  background-color: var(--ccb-hover-bg);
+  color: #000000;
+}
+
+.ccb:is([data-variant="solid"], :not([data-variant]))[data-hover="shift"][data-hover-outlined]
+  .ccb-button:hover {
+  background-color: #000000;
+  color: var(--ccb-hover-color);
+}
+
+.ccb[data-variant="outline"][data-hover="shift"] .ccb-button:hover {
+  background-color: var(--ccb-hover-color);
+  color: #000000;
+}
+
+.ccb[data-variant="ghost"][data-hover="shift"] .ccb-button:hover {
+  background-color: color-mix(in srgb, var(--ccb-hover-color) 28%, #000);
+  box-shadow: inset 0 0 calc(var(--ccb-glow-size, 15px) * 0.6)
+    color-mix(in srgb, var(--ccb-hover-color) 55%, transparent);
+}
+
+/* Border ring flips to the hover color when shifting to an outline */
+.ccb:is([data-variant="solid"], :not([data-variant]))[data-hover="shift"][data-hover-outlined]:hover
+  .ccb-frame {
+  background: var(--ccb-hover-color);
+}
+
+/* ---- Hover: pulse ------------------------------------------ */
+
+@keyframes ccb-pulse-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 var(--ccb-glow-size, 15px)
+      color-mix(in srgb, var(--ccb-hover-color) 20%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 calc(var(--ccb-glow-size, 15px) * 1.5)
+      color-mix(in srgb, var(--ccb-hover-color) 40%, transparent);
+  }
+}
+
+@keyframes ccb-pulse-glow-solid {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+.ccb[data-hover="pulse"] .ccb-button:hover {
+  animation: ccb-pulse-glow 1.2s ease-in-out infinite;
+}
+
+.ccb:is([data-variant="solid"], :not([data-variant]))[data-hover="pulse"]
+  .ccb-button:hover {
+  background-color: var(--ccb-hover-color);
+  animation: ccb-pulse-glow-solid 1.2s ease-in-out infinite;
+}
+
+/* ---- Hover: shine (sweep) ---------------------------------- */
+
+@keyframes ccb-shine-sweep {
+  0% {
+    transform: translateX(-220%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+.ccb-shine-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ccb-shine-layer::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 35%;
+  height: 120%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, white 55%, transparent),
+    transparent
+  );
+  transform: translateX(-220%) skewX(-20deg);
+}
+
+.ccb[data-hover="shine"] .ccb-button:hover .ccb-shine-layer::after {
+  animation: ccb-shine-sweep 0.65s ease forwards;
+}
+
+/* ---- Hover: scan ------------------------------------------- */
+
+@keyframes ccb-scan-line {
+  0% {
+    top: -2px;
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    top: calc(100% + 2px);
+    opacity: 0;
+  }
+}
+
+.ccb-scan-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  z-index: 1;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, white 85%, transparent),
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ccb[data-hover="scan"] .ccb-button:hover .ccb-scan-layer {
+  opacity: 1;
+  animation: ccb-scan-line 1.1s linear infinite;
+}
+
+/* ---- Hover: flicker ---------------------------------------- */
+
+@keyframes ccb-flicker {
+  0%,
+  19.999%,
+  22%,
+  62.999%,
+  64%,
+  64.999%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  21.999%,
+  63%,
+  63.999%,
+  65%,
+  69.999% {
+    opacity: 0.35;
+  }
+}
+
+/* Flicker the whole wrapper so the border frame and button stay in sync. */
+.ccb[data-hover="flicker"]:hover {
+  animation: ccb-flicker 0.45s linear infinite;
+}
+
+/* ---- Reduced motion ---------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ccb-button,
+  .ccb[data-hover="flicker"]:hover {
+    animation: none !important;
+    transition: none !important;
+  }
+}

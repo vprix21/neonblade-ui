@@ -7,7 +7,7 @@
 
 ![NeonBlade UI](https://raw.githubusercontent.com/vprix21/neonblade-ui/main/apps/neonblade-ui-web/public/nb-home-hero.png)
 
-Futuristic React UI components for modern web apps.
+Futuristic React UI components for modern web apps, with dependency-free HTML / CSS ports for non-React projects.
 
 Website: https://neonbladeui.neuronrush.com/
 
@@ -19,12 +19,14 @@ NeonBlade UI is a curated component system inspired by neon, sci-fi, and cyberpu
 - Components are copied into your codebase, so you keep full control
 - High customizability through props is a default expectation
 - Tailwind CSS v4-first styling approach, with optional plain CSS where needed
+- Select components also ship as framework-free HTML / CSS ports
 
 ## Highlights
 
 - React + TypeScript component ecosystem
 - CLI-based component installation
 - Remote registry distribution model
+- Dependency-free HTML / CSS ports for non-React sites — no install or build step
 - Tailwind CSS v4 as primary styling engine
 - Curated quality bar for consistency and maintainability
 
@@ -58,6 +60,23 @@ Registry base URL:
 
 `https://neonbladeui-registry.vercel.app`
 
+## HTML / CSS Components
+
+Some components also ship as standalone **HTML / CSS** versions for plain
+websites, WordPress, Astro, or any project that does not use React. They match
+the React components visually and expose the same customizations through
+`data-*` attributes and CSS variables.
+
+- No install step, no CLI, no React, no Tailwind, no build tooling.
+- Copy the markup and CSS straight into your page.
+- Browse the component library and switch the format tab to **HTML / CSS** on
+  any component that has a port.
+- Ports live in `apps/neonblade-ui-web/src/lib/components/vanilla/<slug>/`
+  and are documented on the website's **HTML / CSS** tab.
+
+Ports are intentionally kept out of the registry and CLI. `npx neonblade add`
+remains the React installation path.
+
 ## Tech Stack
 
 - Monorepo: Turborepo
@@ -74,6 +93,7 @@ Registry base URL:
 ```text
 apps/
   neonblade-ui-web/      # Full website (landing, components, docs, templates)
+    src/lib/components/vanilla/  # Standalone HTML / CSS component ports
 
 packages/
   cli/                   # neonblade CLI (npx neonblade ...)

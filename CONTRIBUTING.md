@@ -23,6 +23,7 @@ At this stage, NeonBlade UI accepts contributions primarily for:
 
 - New components
 - Improvements to existing components
+- HTML / CSS ports of existing components
 - Bug fixes in components
 
 Website structure, layout, and design are currently maintained by the core maintainer to preserve consistency and direction.
@@ -77,6 +78,7 @@ pnpm build
 ## Monorepo Areas
 
 - `apps/neonblade-ui-web`: the full website app (landing page, components listing/previews, usage/source/props/deps/CLI docs, docs page, templates page)
+- `apps/neonblade-ui-web/src/lib/components/vanilla`: standalone HTML / CSS ports of selected components
 - `packages/registry`: component registry source + manifests
 - `packages/cli`: component installation CLI
 
@@ -102,10 +104,48 @@ packages/registry/components/<component-name>/
   <optional>.css
 ```
 
+## Adding an HTML / CSS Port
+
+Ports give non-React sites a copy-paste version of an existing React component.
+They are optional and stay outside the registry and CLI.
+
+1. Create `apps/neonblade-ui-web/src/lib/components/vanilla/<component-name>/`.
+2. Add the port files:
+
+   ```text
+   src/lib/components/vanilla/<component-name>/
+     component.html   # minimal copy-paste markup (Usage + HTML source)
+     component.css    # scoped component styles
+     component.js     # optional, only when CSS cannot express the behaviour
+     demo.html        # multi-example preview markup
+     demo.css         # preview-only layout styles
+     meta.json        # attributes, CSS variables, preview height
+     README.md        # quick start + React prop → HTML/CSS mapping
+   ```
+
+3. Match the React component's visuals, defaults, and customization options.
+4. Set `vanilla: true` on the matching entry in `src/lib/docs/data.ts`.
+5. Verify the port at `/components/<category>/<slug>?format=vanilla` on desktop and mobile.
+
+Porting rules:
+
+- Use scoped classes and CSS custom properties, never global CSS.
+- Map React props to `data-*` attributes and/or CSS variables.
+- Keep the React DOM order and recognizable class names where practical.
+- Use CSS-only hover/focus states first; add JS only for state CSS cannot express.
+- Keep the near-black `#050505` background and the neon palette.
+- Include Orbitron and Rajdhani in demos, with sensible fallbacks.
+- Check keyboard focus, `prefers-reduced-motion`, and the sandboxed docs preview.
+- Keep `meta.json` in sync with the real attributes and CSS variables.
+
+No registry or CLI changes are needed for a port. The format switch and its
+tabs only appear when the port files exist.
+
 ## Naming Conventions
 
 - Component names: PascalCase (for exported React components)
 - Registry folder names: kebab-case (example: `ascii-rain`)
+- HTML / CSS port folders: kebab-case, matching the registry slug (example: `vanilla/ascii-rain/`)
 - CSS files: kebab-case and colocated with the component
 
 ## Styling Rules
@@ -114,6 +154,8 @@ packages/registry/components/<component-name>/
 - Use plain CSS only when needed for effect complexity or maintainability.
 - Keep styles scoped to the component.
 - Do not introduce global CSS side effects.
+- HTML / CSS ports must be self-contained: no Tailwind, React, or build-step
+  dependency in `component.html` / `component.css`.
 
 ## Dependencies and Performance
 
@@ -147,6 +189,7 @@ PR description expectations:
   r conventions are followed.
 - Types are clear and safe.
 - Docs integration is complete (`demo.tsx`, `props.ts`, `usage.ts`, map updates, and `src/lib/docs/data.ts`).
+- If an HTML / CSS port is included, all port files exist, `meta.json` is accurate, and `vanilla: true` is set.
 - Component preview is added/updated on the components page through the docs integration flow.
 - Responsiveness is tested on small, medium, and large screen sizes.
 - Browser console is checked on relevant pages and has no new errors.

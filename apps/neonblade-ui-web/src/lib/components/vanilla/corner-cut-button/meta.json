@@ -1,0 +1,92 @@
+{
+  "name": "CornerCutButton",
+  "preview": { "height": 820 },
+  "attributes": [
+    {
+      "name": "data-color",
+      "type": "\"cyan\" | \"pink\" | \"green\"",
+      "default": "\"cyan\"",
+      "description": "Accent color. Use the --ccb-color variable for arbitrary CSS colors."
+    },
+    {
+      "name": "data-size",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "default": "\"md\"",
+      "description": "Controls padding and font size."
+    },
+    {
+      "name": "data-variant",
+      "type": "\"solid\" | \"outline\" | \"ghost\"",
+      "default": "\"solid\"",
+      "description": "\"solid\" fills with the accent color, \"outline\" adds a border, \"ghost\" is subtly tinted."
+    },
+    {
+      "name": "data-corner",
+      "type": "\"bottom-right\" | \"bottom-left\" | \"top-right\" | \"top-left\" | \"all\"",
+      "default": "\"bottom-right\"",
+      "description": "Which corner or corners receive the diagonal cut."
+    },
+    {
+      "name": "data-hover",
+      "type": "\"glow\" | \"shift\" | \"shine\" | \"pulse\" | \"scan\" | \"flicker\" | \"default\" | \"none\"",
+      "default": "\"glow\"",
+      "description": "Hover animation preset."
+    },
+    {
+      "name": "data-glow",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "default": "\"medium\"",
+      "description": "Spread radius of neon glow effects."
+    },
+    {
+      "name": "data-arrow",
+      "type": "boolean attribute",
+      "default": "off",
+      "description": "Appends a → arrow that slides right on hover."
+    },
+    {
+      "name": "data-hover-outlined",
+      "type": "boolean attribute",
+      "default": "off",
+      "description": "With data-variant=\"solid\" and data-hover=\"shift\", the button becomes an outline on hover."
+    }
+  ],
+  "cssVariables": [
+    {
+      "name": "--ccb-color",
+      "type": "color",
+      "default": "#00f3ff",
+      "description": "Base accent color. Accepts any CSS color."
+    },
+    {
+      "name": "--ccb-hover-color",
+      "type": "color",
+      "default": "var(--ccb-color)",
+      "description": "Accent color used by hover glow, pulse, and shift effects."
+    },
+    {
+      "name": "--ccb-hover-bg",
+      "type": "color",
+      "default": "#ffffff",
+      "description": "Background color a solid button shifts to on hover."
+    },
+    {
+      "name": "--ccb-corner-size",
+      "type": "length",
+      "default": "20px",
+      "description": "Depth of the diagonal corner cut."
+    },
+    {
+      "name": "--ccb-glow-size",
+      "type": "length",
+      "default": "15px",
+      "description": "Glow spread radius. data-glow overrides it."
+    },
+    {
+      "name": "--ccb-text-color",
+      "type": "color",
+      "default": "variant-dependent",
+      "description": "Overrides the label color. Defaults to black for solid and the accent color for outline/ghost."
+    }
+  ]
+}

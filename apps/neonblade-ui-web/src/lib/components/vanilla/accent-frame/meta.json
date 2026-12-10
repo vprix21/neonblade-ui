@@ -1,0 +1,98 @@
+{
+  "name": "AccentFrame",
+  "preview": { "height": 1080 },
+  "attributes": [
+    {
+      "name": "data-color",
+      "type": "\"cyan\" | \"pink\" | \"green\"",
+      "default": "\"cyan\"",
+      "description": "Primary corner accent color. Use the --af-color-a variable for arbitrary colors."
+    },
+    {
+      "name": "data-color-b",
+      "type": "\"cyan\" | \"pink\" | \"green\"",
+      "default": "follows data-color",
+      "description": "Secondary color for the opposite-diagonal brackets (bottom-right + top-right in quad). Use --af-color-b for arbitrary colors."
+    },
+    {
+      "name": "data-mode",
+      "type": "\"duo\" | \"quad\"",
+      "default": "\"duo\"",
+      "description": "\"duo\" shows top-left + bottom-right brackets. \"quad\" shows all four corners."
+    },
+    {
+      "name": "data-hover",
+      "type": "\"expand\" | \"glow\" | \"pulse\" | \"flicker\" | \"trace\" | \"none\"",
+      "default": "\"expand\"",
+      "description": "Hover animation on the brackets. \"expand\" grows the arms, \"glow\" adds a neon shadow, \"pulse\" breathes, \"flicker\" neon-flickers, \"trace\" chases a highlight along the arm."
+    },
+    {
+      "name": "data-glow",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "default": "\"medium\"",
+      "description": "Spread radius of glow/pulse effects."
+    },
+    {
+      "name": "data-animated",
+      "type": "boolean attribute",
+      "default": "off",
+      "description": "When present, the chosen hover effect runs continuously without hover."
+    },
+    {
+      "name": "data-bg",
+      "type": "\"none\" | \"subtle\" | \"solid\"",
+      "default": "\"none\"",
+      "description": "\"subtle\" adds a faint accent-tinted fill; \"solid\" adds a #0a0a0a dark fill."
+    },
+    {
+      "name": "data-corner-style",
+      "type": "\"square\" | \"rounded\"",
+      "default": "\"square\"",
+      "description": "Square or rounded bracket tip ends."
+    }
+  ],
+  "cssVariables": [
+    {
+      "name": "--af-color-a",
+      "type": "color",
+      "default": "#00f3ff",
+      "description": "Primary corner accent color. Accepts any CSS color."
+    },
+    {
+      "name": "--af-color-b",
+      "type": "color",
+      "default": "var(--af-color-a)",
+      "description": "Secondary color for the opposite-diagonal bracket pair."
+    },
+    {
+      "name": "--af-corner-length",
+      "type": "length",
+      "default": "16px",
+      "description": "Base arm length of each bracket."
+    },
+    {
+      "name": "--af-hover-length",
+      "type": "length",
+      "default": "32px",
+      "description": "Arm length when expanded (data-hover=\"expand\")."
+    },
+    {
+      "name": "--af-thickness",
+      "type": "length",
+      "default": "2px",
+      "description": "Stroke thickness of the brackets."
+    },
+    {
+      "name": "--af-duration",
+      "type": "time",
+      "default": "300ms",
+      "description": "Transition and animation duration."
+    },
+    {
+      "name": "--af-glow-size",
+      "type": "length",
+      "default": "10px",
+      "description": "Glow blur radius for glow/pulse effects. data-glow overrides it."
+    }
+  ]
+}

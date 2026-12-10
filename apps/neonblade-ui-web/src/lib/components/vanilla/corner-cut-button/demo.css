@@ -1,0 +1,62 @@
+/* Demo layout only — the component CSS is fully scoped in component.css. */
+
+:root {
+  color-scheme: dark;
+  --page-bg: #050505;
+  --page-fg: #ededed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--page-bg);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 2.5rem;
+}
+
+.section {
+  margin-top: 2.25rem;
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.section-label {
+  margin: 0 0 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: "Orbitron", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.demo-row--end {
+  align-items: flex-end;
+}

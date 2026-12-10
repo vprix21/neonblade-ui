@@ -13,7 +13,8 @@ export default function ComponentsLanding() {
         <p className="text-lg text-white/80 font-light max-w-2xl leading-relaxed">
           Explore our collection of modern and futuristic React components.
           Built with Tailwind CSS for ultimate customization without hidden
-          magic.
+          magic. Components marked HTML / CSS also ship as dependency-free
+          copy-paste versions for non-React sites.
         </p>
       </div>
 
@@ -38,6 +39,13 @@ export default function ComponentsLanding() {
                 colorB="cyan"
                 hoverEffect="solid"
               >
+                {c.vanilla && (
+                  <div className="absolute top-2 z-20">
+                    <Badge color="cyan" size="xs" variant="outline">
+                      + HTML / CSS
+                    </Badge>
+                  </div>
+                )}
                 {/* If it's new, show a badge */}
                 {c.is_new && (
                   <div className="absolute top-2 right-2 z-20">

@@ -18,6 +18,7 @@ import { Footer } from "@/components/Footer";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import bash from "react-syntax-highlighter/dist/cjs/languages/prism/bash";
 import tsx from "react-syntax-highlighter/dist/cjs/languages/prism/tsx";
+import markup from "react-syntax-highlighter/dist/cjs/languages/prism/markup";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
 import Badge from "@/lib/components/ui/elements/Badge";
 import CornerCutButton from "@/lib/components/ui/buttons/CornerCutButton";
@@ -25,6 +26,7 @@ import NeonGlowCornerCutCard from "@/lib/components/ui/cards/NeonGlowCornerCutCa
 
 SyntaxHighlighter.registerLanguage("bash", bash);
 SyntaxHighlighter.registerLanguage("tsx", tsx);
+SyntaxHighlighter.registerLanguage("markup", markup);
 
 function CodeBlock({
   code,
@@ -139,9 +141,10 @@ export default function DocsPage() {
               </span>
             </h1>
             <p className="text-white/65 text-xl leading-relaxed max-w-2xl">
-              A free and open-source futuristic React component library with
-              sci-fi aesthetics built with Tailwind CSS. No wrappers. Just code
-              that&apos;s yours.
+              A free and open-source futuristic component library with sci-fi
+              aesthetics built with Tailwind CSS. Install React components with
+              the CLI, or copy the dependency-free HTML / CSS versions. No
+              wrappers. Just code that&apos;s yours.
             </p>
           </div>
 
@@ -159,6 +162,11 @@ export default function DocsPage() {
               <span className="text-[#38bdf8] font-semibold">Tailwind CSS</span>
               . That&apos;s it. Install Tailwind, run the CLI, and you&apos;re
               building.
+            </p>
+            <p className="text-white/65 leading-relaxed mb-4">
+              These requirements apply to the React components. The HTML / CSS
+              versions need neither Tailwind nor a build step — just markup and
+              styles.
             </p>
             <ul className="space-y-2 text-white/65  leading-relaxed list-none">
               {[
@@ -298,16 +306,74 @@ export default function DocsPage() {
             />
           </section>
 
+          {/* Section: HTML / CSS */}
+          <section className="mb-14">
+            <h2 className="font-orbitron font-bold text-xl text-white mb-3 tracking-wide">
+              <span className="text-[#00f3ff] mr-2">05</span>HTML / CSS Versions
+            </h2>
+            <p className="text-white/65 leading-relaxed mb-4">
+              Not using React? Selected components also ship as standalone{" "}
+              <span className="text-white/65 font-semibold">HTML + CSS</span>.
+              They match the React versions and expose the same customizations
+              through <code className="text-[#00f3ff] text-sm">data-*</code>{" "}
+              attributes and CSS variables.
+            </p>
+            <ul className="space-y-2 text-white/65 leading-relaxed list-none mb-5">
+              {[
+                "No React, Tailwind, CLI, or build step",
+                "Copy component.html and component.css into any page",
+                "Configure colors, sizes, variants, and effects with attributes and CSS variables",
+                "Switch the format tab to HTML / CSS on a supported component page",
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <ArrowRight
+                    size={14}
+                    className="text-[#00f3ff] mt-0.5 shrink-0"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="text-white/90 text-xs font-orbitron uppercase tracking-widest mb-3">
+              Example markup
+            </p>
+            <CodeBlock
+              language="markup"
+              multiLine={true}
+              code={`<div
+  class="ccb"
+  data-color="cyan"
+  data-size="md"
+  data-variant="solid"
+  data-corner="bottom-right"
+  data-hover="glow"
+>
+  <span class="ccb-frame" aria-hidden="true"></span>
+  <button type="button" class="ccb-button">
+    <span class="ccb-content">Explore Components</span>
+  </button>
+</div>`}
+            />
+
+            <p className="text-white/65 text-sm leading-relaxed mt-5">
+              The CLI and registry stay React-only. HTML / CSS versions are
+              copy-paste by design, and components without a port simply keep
+              the React-only install flow.
+            </p>
+          </section>
+
           {/* Section: Supported Frameworks */}
           <section className="mb-14">
             <h2 className="font-orbitron font-bold text-xl text-white mb-3 tracking-wide">
-              <span className="text-[#00f3ff] mr-2">05</span>Supported
+              <span className="text-[#00f3ff] mr-2">06</span>Supported
               Environments
             </h2>
             <p className="text-white/65 leading-relaxed mb-6 ">
               NeonBlade UI components are standard React components — anything
-              that runs React and Tailwind CSS is supported. Here&apos;s what we
-              directly test and recommend:
+              that runs React and Tailwind CSS is supported. On non-React sites,
+              use the HTML / CSS version of a component where one is available.
+              Here&apos;s what we directly test and recommend:
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
@@ -344,19 +410,21 @@ export default function DocsPage() {
               <span className="text-white">Remix</span> and{" "}
               <span className="text-white">Astro</span> (with React integration)
               — anywhere you can import a React component and have Tailwind
-              scanning your files.
+              scanning your files. Plain HTML sites can use the HTML / CSS
+              versions with no framework requirements at all.
             </p>
           </section>
 
           {/* Section: Browse Components */}
           <section className="mb-14">
             <h2 className="font-orbitron font-bold text-xl text-white mb-3 tracking-wide">
-              <span className="text-[#00f3ff] mr-2">06</span>Browse Components
+              <span className="text-[#00f3ff] mr-2">07</span>Browse Components
             </h2>
             <p className="text-white/65 leading-relaxed mb-5 ">
               All available components — backgrounds, buttons, cards, text
               effects, frames — are documented in the component library. Live
-              previews, prop tables, and usage code included.
+              previews, prop and attribute tables, and copy-ready usage code
+              included.
             </p>
             <Link
               href="/components"

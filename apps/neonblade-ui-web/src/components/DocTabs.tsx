@@ -7,7 +7,6 @@ import tsx from "react-syntax-highlighter/dist/cjs/languages/prism/tsx";
 import typescript from "react-syntax-highlighter/dist/cjs/languages/prism/typescript";
 import css from "react-syntax-highlighter/dist/cjs/languages/prism/css";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/cjs/styles/prism";
-import NeonGlowCornerCutCard from "@/lib/components/ui/cards/NeonGlowCornerCutCard";
 import { telemetry } from "@/lib/telemetry/client";
 
 SyntaxHighlighter.registerLanguage("tsx", tsx);
@@ -22,6 +21,8 @@ interface ComponentTabsProps {
   dependencies: string[];
   /** Component slug for telemetry (e.g. "rain-loader"). */
   component?: string;
+  /** Remove the default top padding when placed under a parent tab bar. */
+  flush?: boolean;
 }
 
 export default function DocTabs({
@@ -31,6 +32,7 @@ export default function DocTabs({
   usage,
   dependencies,
   component = "",
+  flush = false,
 }: ComponentTabsProps) {
   const [activeTab, setActiveTab] = useState<"preview" | "usage" | "source">(
     "preview",
@@ -73,7 +75,7 @@ export default function DocTabs({
   };
 
   return (
-    <div className="space-y-4 pt-6">
+    <div className={`space-y-4 ${flush ? "" : "pt-6"}`}>
       <div className="flex border-b border-white/10 w-full overflow-x-auto custom-scrollbar">
         <button
           onClick={() => setActiveTab("preview")}

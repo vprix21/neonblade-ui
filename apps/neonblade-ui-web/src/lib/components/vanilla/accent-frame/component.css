@@ -1,0 +1,348 @@
+/* ================================================================
+   AccentFrame — standalone HTML/CSS version
+   ================================================================
+
+   Zero JavaScript required. Every Tailwind utility used by the React
+   component is translated to scoped `af-` CSS here.
+
+   PUBLIC API (all attributes go on the `.af` wrapper):
+
+     data-color="cyan | pink | green"             default: cyan
+     data-color-b="cyan | pink | green"           default: follows data-color
+     data-mode="duo | quad"                       default: duo
+     data-hover="expand | glow | pulse |
+                 flicker | trace | none"          default: expand
+     data-glow="low | medium | high"              default: medium
+     data-animated                                default: off (boolean)
+     data-bg="none | subtle | solid"              default: none
+     data-corner-style="square | rounded"         default: square
+
+   CSS custom properties (set inline for arbitrary values):
+
+     --af-color-a        primary accent color           default: #00f3ff
+     --af-color-b        secondary accent color         default: --af-color-a
+     --af-corner-length  base arm length                default: 16px
+     --af-hover-length   expanded arm length            default: 32px
+     --af-thickness      stroke thickness               default: 2px
+     --af-duration       transition / animation time    default: 300ms
+     --af-glow-size      glow blur / spread radius      default: 10px
+
+   Example — arbitrary colors, thick brackets, quad, animated glow:
+
+     <div class="af"
+          data-mode="quad"
+          data-hover="glow"
+          data-animated
+          style="--af-color-a:#ff6600; --af-color-b:#00f3ff;
+                 --af-thickness:3px; --af-corner-length:24px">
+       ...
+     </div>
+   ================================================================ */
+
+.af,
+.af *,
+.af *::before,
+.af *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Wrapper ----------------------------------------------- */
+
+.af {
+  --af-color-a: #00f3ff;
+  --af-color-b: var(--af-color-a);
+  --af-corner-length: 16px;
+  --af-hover-length: 32px;
+  --af-thickness: 2px;
+  --af-duration: 300ms;
+  --af-glow-size: 10px;
+
+  position: relative;
+  padding: 1rem 1.5rem;
+  font-family: inherit;
+}
+
+/* ---- Color presets ----------------------------------------- */
+
+.af[data-color="cyan"] {
+  --af-color-a: #00f3ff;
+}
+.af[data-color="pink"] {
+  --af-color-a: #ff00ff;
+}
+.af[data-color="green"] {
+  --af-color-a: #39ff14;
+}
+
+.af[data-color-b="cyan"] {
+  --af-color-b: #00f3ff;
+}
+.af[data-color-b="pink"] {
+  --af-color-b: #ff00ff;
+}
+.af[data-color-b="green"] {
+  --af-color-b: #39ff14;
+}
+
+/* ---- Glow intensity ---------------------------------------- */
+
+.af[data-glow="low"] {
+  --af-glow-size: 5px;
+}
+.af[data-glow="medium"] {
+  --af-glow-size: 10px;
+}
+.af[data-glow="high"] {
+  --af-glow-size: 22px;
+}
+
+/* ---- Background variants ----------------------------------- */
+
+.af[data-bg="subtle"] {
+  background-color: color-mix(
+    in srgb,
+    var(--af-color-a, #00f3ff) 6%,
+    transparent
+  );
+}
+.af[data-bg="solid"] {
+  background-color: #0a0a0a;
+}
+
+/* ---- Content ----------------------------------------------- */
+
+.af-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---- Corner pieces ----------------------------------------- */
+
+.af-corner {
+  position: absolute;
+  background-color: var(--af-color-a, #00f3ff);
+  transition-property: width, height, box-shadow, opacity;
+  transition-duration: var(--af-duration, 300ms);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.af-corner-b {
+  background-color: var(--af-color-b, var(--af-color-a, #00f3ff));
+}
+
+/* Horizontal arm (width axis) */
+.af-corner-h {
+  height: var(--af-thickness, 2px);
+  width: var(--af-corner-length, 16px);
+}
+
+/* Vertical arm (height axis) */
+.af-corner-v {
+  width: var(--af-thickness, 2px);
+  height: var(--af-corner-length, 16px);
+}
+
+/* Positions — offset by half the stroke so the corner stays centred */
+.af-tl {
+  top: calc(var(--af-thickness, 2px) / -2);
+  left: calc(var(--af-thickness, 2px) / -2);
+}
+.af-br {
+  bottom: calc(var(--af-thickness, 2px) / -2);
+  right: calc(var(--af-thickness, 2px) / -2);
+}
+.af-tr {
+  top: calc(var(--af-thickness, 2px) / -2);
+  right: calc(var(--af-thickness, 2px) / -2);
+}
+.af-bl {
+  bottom: calc(var(--af-thickness, 2px) / -2);
+  left: calc(var(--af-thickness, 2px) / -2);
+}
+
+/* Rounded bracket tips */
+.af[data-corner-style="rounded"] .af-corner {
+  border-radius: 2px;
+}
+
+/* Duo mode renders top-left + bottom-right only */
+.af:not([data-mode="quad"]) .af-tr,
+.af:not([data-mode="quad"]) .af-bl {
+  display: none;
+}
+
+/* ---- Hover: expand (default) ------------------------------- */
+
+.af[data-hover="expand"]:hover .af-corner-h {
+  width: var(--af-hover-length, 32px);
+}
+.af[data-hover="expand"]:hover .af-corner-v {
+  height: var(--af-hover-length, 32px);
+}
+
+/* ---- Hover: glow ------------------------------------------- */
+
+.af[data-hover="glow"]:hover .af-corner {
+  box-shadow:
+    0 0 var(--af-glow-size, 10px) var(--af-color-a, #00f3ff),
+    0 0 calc(var(--af-glow-size, 10px) * 2.2)
+      color-mix(in srgb, var(--af-color-a, #00f3ff) 40%, transparent);
+}
+
+.af[data-hover="glow"]:hover .af-corner-b {
+  box-shadow:
+    0 0 var(--af-glow-size, 10px)
+      var(--af-color-b, var(--af-color-a, #00f3ff)),
+    0 0 calc(var(--af-glow-size, 10px) * 2.2)
+      color-mix(
+        in srgb,
+        var(--af-color-b, var(--af-color-a, #00f3ff)) 40%,
+        transparent
+      );
+}
+
+/* ---- Hover: pulse ------------------------------------------ */
+
+@keyframes af-pulse-a {
+  0%,
+  100% {
+    box-shadow: 0 0 var(--af-glow-size, 10px) var(--af-color-a, #00f3ff);
+  }
+  50% {
+    box-shadow:
+      0 0 calc(var(--af-glow-size, 10px) * 2.5) var(--af-color-a, #00f3ff),
+      0 0 calc(var(--af-glow-size, 10px) * 4.5)
+        color-mix(in srgb, var(--af-color-a, #00f3ff) 30%, transparent);
+  }
+}
+
+@keyframes af-pulse-b {
+  0%,
+  100% {
+    box-shadow: 0 0 var(--af-glow-size, 10px)
+      var(--af-color-b, var(--af-color-a, #00f3ff));
+  }
+  50% {
+    box-shadow:
+      0 0 calc(var(--af-glow-size, 10px) * 2.5)
+        var(--af-color-b, var(--af-color-a, #00f3ff)),
+      0 0 calc(var(--af-glow-size, 10px) * 4.5)
+        color-mix(
+          in srgb,
+          var(--af-color-b, var(--af-color-a, #00f3ff)) 30%,
+          transparent
+        );
+  }
+}
+
+.af[data-hover="pulse"]:hover .af-corner {
+  animation: af-pulse-a 1.4s ease-in-out infinite;
+}
+.af[data-hover="pulse"]:hover .af-corner-b {
+  animation: af-pulse-b 1.4s ease-in-out infinite;
+}
+
+/* ---- Hover: flicker ---------------------------------------- */
+
+@keyframes af-flicker {
+  0%,
+  19.999%,
+  22%,
+  62.999%,
+  64%,
+  64.999%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  21.999%,
+  63%,
+  63.999%,
+  65%,
+  69.999% {
+    opacity: 0.12;
+  }
+}
+
+.af[data-hover="flicker"]:hover .af-corner {
+  animation: af-flicker 0.45s linear infinite;
+}
+
+/* ---- Hover: trace ------------------------------------------ */
+
+@keyframes af-trace-h {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.af[data-hover="trace"]:hover .af-corner {
+  background-size: 200% 200%;
+  background-image: linear-gradient(
+    90deg,
+    var(--af-color-a, #00f3ff) 0%,
+    color-mix(in srgb, white 70%, var(--af-color-a, #00f3ff)) 50%,
+    var(--af-color-a, #00f3ff) 100%
+  );
+  animation: af-trace-h 1s linear infinite;
+}
+
+/* ---- Always animated (data-animated) ----------------------- */
+
+.af[data-animated][data-hover="glow"] .af-corner {
+  box-shadow:
+    0 0 var(--af-glow-size, 10px) var(--af-color-a, #00f3ff),
+    0 0 calc(var(--af-glow-size, 10px) * 2.2)
+      color-mix(in srgb, var(--af-color-a, #00f3ff) 40%, transparent);
+}
+.af[data-animated][data-hover="glow"] .af-corner-b {
+  box-shadow:
+    0 0 var(--af-glow-size, 10px)
+      var(--af-color-b, var(--af-color-a, #00f3ff)),
+    0 0 calc(var(--af-glow-size, 10px) * 2.2)
+      color-mix(
+        in srgb,
+        var(--af-color-b, var(--af-color-a, #00f3ff)) 40%,
+        transparent
+      );
+}
+
+.af[data-animated][data-hover="pulse"] .af-corner {
+  animation: af-pulse-a 1.4s ease-in-out infinite;
+}
+.af[data-animated][data-hover="pulse"] .af-corner-b {
+  animation: af-pulse-b 1.4s ease-in-out infinite;
+}
+
+.af[data-animated][data-hover="flicker"] .af-corner {
+  animation: af-flicker 0.45s linear infinite;
+}
+
+.af[data-animated][data-hover="trace"] .af-corner {
+  background-size: 200% 200%;
+  background-image: linear-gradient(
+    90deg,
+    var(--af-color-a, #00f3ff) 0%,
+    color-mix(in srgb, white 70%, var(--af-color-a, #00f3ff)) 50%,
+    var(--af-color-a, #00f3ff) 100%
+  );
+  animation: af-trace-h 1s linear infinite;
+}
+
+/* ---- Reduced motion ---------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .af-corner {
+    animation: none !important;
+  }
+  .af[data-hover="expand"]:hover .af-corner-h {
+    width: var(--af-corner-length, 16px);
+  }
+  .af[data-hover="expand"]:hover .af-corner-v {
+    height: var(--af-corner-length, 16px);
+  }
+}

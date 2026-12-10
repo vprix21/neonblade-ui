@@ -5,6 +5,8 @@ export interface ComponentData {
   is_new?: boolean;
   is_updated?: boolean;
   demo?: string;
+  /** Set when a standalone HTML / CSS port exists under components/vanilla. */
+  vanilla?: boolean;
 }
 
 export interface CategoryData {
@@ -140,6 +142,7 @@ export const categories: CategoryData[] = [
         slug: "neon-glow-corner-cut-card",
         description:
           "A corner cut card with a neon gradient glow backdrop, icon box, and fully customizable colors, sizes and hover effects.",
+        vanilla: true,
       },
     ],
   },
@@ -151,6 +154,7 @@ export const categories: CategoryData[] = [
         name: "Accent Frame",
         slug: "accent-frame",
         description: "A dynamic frame with animated corner accents.",
+        vanilla: true,
       },
       {
         name: "Badge",
@@ -249,6 +253,7 @@ export const categories: CategoryData[] = [
         description:
           "A button with a diagonal corner cut, multiple variants, colors, sizes and hover effects.",
         is_updated: false,
+        vanilla: true,
       },
       {
         name: "Lightning Button",
