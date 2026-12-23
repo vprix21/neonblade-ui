@@ -37,6 +37,7 @@ import neonToggleUsage from "./components/neon-toggle/usage";
 import neonCheckboxUsage from "./components/neon-checkbox/usage";
 import neonSelectUsage from "./components/neon-select/usage";
 import foxCursor from "./components/fox-cursor/usage";
+import spotlightCursorUsage from "./components/spotlight-cursor/usage";
 import rainLoaderUsage from "./components/rain-loader/usage";
 import turbineLoaderUsage from "./components/turbine-loader/usage";
 import gridFloorUsage from "./components/grid-floor/usage";
@@ -85,6 +86,7 @@ const usageMap: Record<string, string> = {
   "neon-checkbox": neonCheckboxUsage,
   "neon-select": neonSelectUsage,
   "fox-cursor": foxCursor,
+  "spotlight-cursor": spotlightCursorUsage,
   "rain-loader": rainLoaderUsage,
   "turbine-loader": turbineLoaderUsage,
   "grid-floor": gridFloorUsage,

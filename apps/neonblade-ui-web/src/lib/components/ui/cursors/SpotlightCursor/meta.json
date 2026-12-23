@@ -1,0 +1,5 @@
+{
+  "name": "SpotlightCursor",
+  "category": "cursors",
+  "dependencies": ["react"]
+}

@@ -39,6 +39,7 @@ const folderMap: Record<string, string> = {
   "neon-checkbox": "NeonCheckbox",
   "neon-select": "NeonSelect",
   "fox-cursor": "FoxCursor",
+  "spotlight-cursor": "SpotlightCursor",
   "rain-loader": "RainLoader",
   "turbine-loader": "TurbineLoader",
   "grid-floor": "GridFloor",

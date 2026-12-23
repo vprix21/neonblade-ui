@@ -91,7 +91,7 @@ export const categories: CategoryData[] = [
         description:
           "Three.js particle galaxy with spiralling arms, a bright core bulge, rigid-body rotation that keeps its shape, twinkling stars, glow intensity control, an optional background starfield, and a cinematic tilted camera orbit.",
         is_new: false,
-        is_updated: true,
+        is_updated: false,
         demo: "/demo/galaxy-swirl",
       },
       {
@@ -281,7 +281,7 @@ export const categories: CategoryData[] = [
         slug: "pull-nav",
         description:
           "A center-top tab that pulls down to reveal a stacked menu. Corner-cut puller with an optional centered brand (logo/site name) above a neon dash handle, divider-separated items, hover/click triggers, and configurable colors, shape and motion.",
-        is_new: true,
+        is_new: false,
         demo: "/demo/pull-nav",
       },
     ],
@@ -364,6 +364,14 @@ export const categories: CategoryData[] = [
         description:
           "Geometric fox face cursor. Customizable color, size, stroke width, glow, and fill opacity.",
         is_new: false,
+      },
+      {
+        name: "Spotlight Cursor",
+        slug: "spotlight-cursor",
+        description:
+          "Pointer-driven spotlight — a large radial-gradient circle that follows the cursor and illuminates UI components as the beam reaches them. Customize color, radius, intensity, fade, blend mode, follow smoothing, and target lighting.",
+        is_new: true,
+        demo: "/demo/spotlight-cursor",
       },
     ],
   },

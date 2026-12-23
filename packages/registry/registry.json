@@ -230,10 +230,15 @@
       "name": "grid-scene",
       "category": "backgrounds",
       "description": "Canvas-based perspective grid with a floor and mirrored ceiling meeting at a shared horizon — classic synthwave room effect. Configurable gap, line color, glow, speed, columns, rows, and opacity."
+    },
+    {
+      "name": "spotlight-cursor",
+      "category": "cursors",
+      "description": "Pointer-driven spotlight — a large radial-gradient circle that follows the cursor and illuminates UI components as the beam reaches them. Customize color, radius, intensity, fade, blend mode, follow smoothing, and target lighting."
     }
   ],
   "stats": {
-    "totalComponents": 45,
+    "totalComponents": 46,
     "totalTemplates": 2
   }
 }

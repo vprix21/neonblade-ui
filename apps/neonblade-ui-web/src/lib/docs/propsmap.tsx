@@ -38,6 +38,7 @@ import neonToggleProps from "./components/neon-toggle/props";
 import neonCheckboxProps from "./components/neon-checkbox/props";
 import neonSelectProps from "./components/neon-select/props";
 import foxCursor from "./components/fox-cursor/props";
+import spotlightCursorProps from "./components/spotlight-cursor/props";
 import rainLoaderProps from "./components/rain-loader/props";
 import turbineLoaderProps from "./components/turbine-loader/props";
 import gridFloorProps from "./components/grid-floor/props";
@@ -45,7 +46,6 @@ import gridSceneProps from "./components/grid-scene/props";
 import voidVortexProps from "./components/void-vortex/props";
 import neonCascadeProps from "./components/neon-cascade/props";
 import galaxySwirlProps from "./components/galaxy-swirl/props";
-
 const propsMap: Record<string, PropDefinition[]> = {
   "datalines-with-grid": datalinesProps,
   "ascii-rain": asciiRainProps,
@@ -86,6 +86,7 @@ const propsMap: Record<string, PropDefinition[]> = {
   "neon-checkbox": neonCheckboxProps,
   "neon-select": neonSelectProps,
   "fox-cursor": foxCursor,
+  "spotlight-cursor": spotlightCursorProps,
   "rain-loader": rainLoaderProps,
   "turbine-loader": turbineLoaderProps,
   "grid-floor": gridFloorProps,
