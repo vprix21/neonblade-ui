@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Rajdhani, Orbitron } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -36,6 +37,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=G-244SGNCKG8"
+          strategy="beforeInteractive"
+        />
+        <Script id="google-tag" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         <meta
           name="google-site-verification"
           content="QAD1AMG8SogfS8OcbMtSolJstIdF0EeBiDo6BSqqsHM"
@@ -46,6 +56,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         {children}
+
         <Analytics />
       </body>
     </html>
